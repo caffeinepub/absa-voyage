@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a PWA (web/mobile) for Absa Voyage (Hajj/Omra travel agency) with an admin portal to publish travel offers and multimedia (audio/video/images), and a client experience to browse offers, authenticate via Internet Identity, choose packages, book reservations, and pay online via Stripe.",
+  "architectural_notes": [
+    "Authentication must use Internet Identity (no email/password).",
+    "Payments must be processed via Stripe."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal wordmark logo with Islamic-inspired geometric motif, warm neutral palette (absa-voyage-logo.dim_512x512.png)\n- Soft abstract hero background with subtle geometric pattern suitable for travel/pilgrimage brand (hero-bg.dim_1600x900.png)\n- Set of 3 simple line icons: offer, package, payment in consistent style (absa-icons-set.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-progressive-web-app-pwa-for-absa-voyage-hajj-and-umrah-travel-agency-with-installable-support-manifest-icons-and-a-mobile-first-layout",
+      "title": "Create a responsive Progressive Web App (PWA) for Absa Voyage (Hajj and Umrah travel agency) with installable support (manifest, icons) and a mobile-first layout.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-for-customers-and-administrators-with-a-clear-signed-in-signed-out-ui-state",
+      "title": "Implement authentication using Internet Identity for customers and administrators, with a clear signed-in/signed-out UI state.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-admin-portal-that-allows-admins-to-create-edit-publish-unpublish-and-delete-travel-offers-for-hajj-umrah",
+      "title": "Implement an admin portal that allows admins to create, edit, publish/unpublish, and delete travel offers for Hajj/Umrah.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-each-travel-offer-support-attaching-multimedia-entries-of-types-audio-video-and-image-with-fields-for-title-and-url-and-show-previews-in-both-admin-and-customer-views",
+      "title": "For each travel offer, support attaching multimedia entries of types audio, video, and image, with fields for title and URL, and show previews in both admin and customer views.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-customer-facing-pages-to-browse-published-offers-view-offer-details-compare-select-available-packages-for-an-offer-and-start-a-booking-flow",
+      "title": "Create customer-facing pages to browse published offers, view offer details, compare/select available packages for an offer, and start a booking flow.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-booking-reservation-system-where-authenticated-customers-can-create-a-booking-for-a-chosen-offer-package-view-their-booking-history-and-see-booking-status",
+      "title": "Implement a booking/reservation system where authenticated customers can create a booking for a chosen offer/package, view their booking history, and see booking status.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-stripe-online-payment-for-bookings-so-customers-can-pay-during-the-booking-flow-and-the-booking-status-reflects-payment-outcome",
+      "title": "Integrate Stripe online payment for bookings so customers can pay during the booking flow and the booking status reflects payment outcome.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-enforce-authorization-rules-maintain-an-admin-allowlist-based-on-internet-identity-principal-that-gates-all-admin-endpoints-and-admin-ui-routes",
+      "title": "Define and enforce authorization rules: maintain an admin allowlist (based on Internet Identity principal) that gates all admin endpoints and admin UI routes.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-visual-theme-and-brand-styling-for-absa-voyage-appropriate-for-a-pilgrimage-travel-service-typography-color-palette-spacing-components-and-apply-it-consistently-across-all-pages",
+      "title": "Add a coherent visual theme and brand styling for Absa Voyage appropriate for a pilgrimage travel service (typography, color palette, spacing, components) and apply it consistently across all pages.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a Progressive Web App (PWA) for Absa Voyage (Hajj/Omra travel agency) with web/mobile-friendly UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Admin portal: publish/manage travel offers and attach multimedia content (audio, video, images)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Client features: browse/view travel offers and packages, create an account/login using Internet Identity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Booking flow: allow clients to reserve/book a ticket and select a package suited to their needs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Integrate online payments using Stripe for bookings",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Absa Voyage",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

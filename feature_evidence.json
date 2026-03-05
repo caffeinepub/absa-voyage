@@ -1,0 +1,225 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-progressive-web-app-pwa-for-absa-voyage-hajj-and-umrah-travel-agency-with-installable-support-manifest-icons-and-a-mobile-first-layout",
+      "featureTitle": "Create a responsive Progressive Web App (PWA) for Absa Voyage (Hajj and Umrah travel agency) with installable support (manifest, icons) and a mobile-first layout.",
+      "files": [
+        "frontend/index.html",
+        "frontend/public/manifest.webmanifest",
+        "frontend/public/sw.js",
+        "frontend/src/App.tsx",
+        "frontend/src/pwa/registerServiceWorker.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-authentication-using-internet-identity-for-customers-and-administrators-with-a-clear-signed-in-signed-out-ui-state",
+      "featureTitle": "Implement authentication using Internet Identity for customers and administrators, with a clear signed-in/signed-out UI state.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/auth/RequireAuth.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-admin-portal-that-allows-admins-to-create-edit-publish-unpublish-and-delete-travel-offers-for-hajj-umrah",
+      "featureTitle": "Implement an admin portal that allows admins to create, edit, publish/unpublish, and delete travel offers for Hajj/Umrah.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireAdmin.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/admin/OfferEditorPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-for-each-travel-offer-support-attaching-multimedia-entries-of-types-audio-video-and-image-with-fields-for-title-and-url-and-show-previews-in-both-admin-and-customer-views",
+      "featureTitle": "For each travel offer, support attaching multimedia entries of types audio, video, and image, with fields for title and URL, and show previews in both admin and customer views.",
+      "files": [
+        "frontend/src/components/admin/MultimediaEditor.tsx",
+        "frontend/src/components/offers/MediaPreview.tsx",
+        "frontend/src/pages/admin/OfferEditorPage.tsx",
+        "frontend/src/pages/offers/OfferDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-customer-facing-pages-to-browse-published-offers-view-offer-details-compare-select-available-packages-for-an-offer-and-start-a-booking-flow",
+      "featureTitle": "Create customer-facing pages to browse published offers, view offer details, compare/select available packages for an offer, and start a booking flow.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/bookings/StartBookingPage.tsx",
+        "frontend/src/pages/offers/OfferDetailPage.tsx",
+        "frontend/src/pages/offers/OffersListPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-booking-reservation-system-where-authenticated-customers-can-create-a-booking-for-a-chosen-offer-package-view-their-booking-history-and-see-booking-status",
+      "featureTitle": "Implement a booking/reservation system where authenticated customers can create a booking for a chosen offer/package, view their booking history, and see booking status.",
+      "files": [
+        "frontend/src/pages/bookings/BookingDetailPage.tsx",
+        "frontend/src/pages/bookings/MyBookingsPage.tsx",
+        "frontend/src/pages/bookings/StartBookingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-stripe-online-payment-for-bookings-so-customers-can-pay-during-the-booking-flow-and-the-booking-status-reflects-payment-outcome",
+      "featureTitle": "Integrate Stripe online payment for bookings so customers can pay during the booking flow and the booking status reflects payment outcome.",
+      "files": [
+        "frontend/src/components/admin/StripePaymentSetup.tsx",
+        "frontend/src/components/payments/PayWithStripeButton.tsx",
+        "frontend/src/hooks/useCreateCheckoutSession.ts",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/bookings/StartBookingPage.tsx",
+        "frontend/src/pages/payments/PaymentFailurePage.tsx",
+        "frontend/src/pages/payments/PaymentSuccessPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-enforce-authorization-rules-maintain-an-admin-allowlist-based-on-internet-identity-principal-that-gates-all-admin-endpoints-and-admin-ui-routes",
+      "featureTitle": "Define and enforce authorization rules: maintain an admin allowlist (based on Internet Identity principal) that gates all admin endpoints and admin UI routes.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/RequireAdmin.tsx",
+        "frontend/src/components/errors/ErrorBoundary.tsx",
+        "frontend/src/utils/formatBackendError.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-visual-theme-and-brand-styling-for-absa-voyage-appropriate-for-a-pilgrimage-travel-service-typography-color-palette-spacing-components-and-apply-it-consistently-across-all-pages",
+      "featureTitle": "Add a coherent visual theme and brand styling for Absa Voyage appropriate for a pilgrimage travel service (typography, color palette, spacing, components) and apply it consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppHeader.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/offers/OffersListPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

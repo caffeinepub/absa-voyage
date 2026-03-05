@@ -1,0 +1,387 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Absa Voyage PWA (Frontend): Offers, Admin Publishing, Internet Identity Auth, Bookings & Stripe Checkout",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a mobile-first responsive PWA with install support, SPA navigation, and required icons/manifest.",
+      "acceptanceCriteria": [
+        "App includes a web app manifest and is installable on supported mobile/desktop browsers",
+        "Core pages render correctly on mobile and desktop breakpoints",
+        "Navigation works without full-page reloads (SPA behavior)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire PWA metadata (manifest link, theme-color) and ensure the document references the correct app title and install-related tags while keeping user-facing text in English."
+        },
+        {
+          "path": "frontend/public/manifest.webmanifest",
+          "operation": "create",
+          "description": "Add web app manifest for installability (name, short_name, start_url, display, theme/background colors, icons) referencing frontend/public/assets/generated/absa-voyage-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/sw.js",
+          "operation": "create",
+          "description": "Add a minimal service worker for offline caching of core shell assets to support PWA install/offline behavior."
+        },
+        {
+          "path": "frontend/src/pwa/registerServiceWorker.ts",
+          "operation": "create",
+          "description": "Create a small helper to register frontend/public/sw.js on compatible browsers and expose registration status for debugging."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell that registers the service worker, mounts the SPA router, and provides the mobile-first layout scaffolding (header + main content)."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add @tanstack router configuration to enable SPA navigation across required pages (offers, offer detail, booking, bookings, admin, payment success/failure)."
+        },
+        {
+          "path": "frontend/public/assets/generated/absa-voyage-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated asset and ensure it is referenced by the manifest and UI branding (exact file: frontend/public/assets/generated/absa-voyage-logo.dim_512x512.png)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Integrate Internet Identity authentication with clear signed-in/out UI and route protection for authenticated-only areas.",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity",
+        "Authenticated state persists across refreshes",
+        "Unauthenticated users cannot access authenticated-only pages (e.g., booking history, admin portal)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement a login/logout control using the existing useInternetIdentity hook and clear cached app data on logout. Use the selected 'authorization' component’s frontend guidance for login UX. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a route guard wrapper that blocks navigation to authenticated-only pages when the user is signed out, showing an AccessDenied-style screen with a login call-to-action (English-only)."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup dialog that asks for a display name and calls getCallerUserProfile/saveCallerUserProfile. Use the selected 'authorization' component’s profile setup guidance to prevent modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that loads getCallerUserProfile with correct dependency handling on the actor (avoid profile setup modal flashing)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire login button, signed-in state, and profile setup dialog into the global header/app shell; ensure authenticated-only routes are wrapped by RequireAuth."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Mark bookings and admin routes as protected (RequireAuth) to prevent access when unauthenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create an admin portal UI to manage travel offers (create/edit/publish/unpublish/delete) and related entities.",
+      "acceptanceCriteria": [
+        "Admin can create a new offer with required fields and save it",
+        "Admin can edit and delete an existing offer",
+        "Admin can toggle published status; unpublished offers do not appear to customers",
+        "Non-admin authenticated users cannot access admin functions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAdminOffers.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for admin offer management using backendInterface capabilities (getAllOffers, createOffer, updateOffer, deleteOffer, publishOffer, unpublishOffer) with loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create an admin dashboard page listing offers with actions for create/edit/publish/unpublish/delete, using composed shadcn/ui building blocks (do not modify frontend/src/components/ui)."
+        },
+        {
+          "path": "frontend/src/pages/admin/OfferEditorPage.tsx",
+          "operation": "create",
+          "description": "Create an admin offer editor page for title/description and managing packages + multimedia sections (routing supports create vs edit flows)."
+        },
+        {
+          "path": "frontend/src/components/admin/AdminNav.tsx",
+          "operation": "create",
+          "description": "Add an admin navigation section (links to offers management and Stripe setup) that is only shown to admins."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAdmin.tsx",
+          "operation": "create",
+          "description": "Create an admin-only route guard that checks isCallerAdmin() and blocks non-admins from accessing admin pages with a clear error UI. Use the selected 'authorization' component guidance for AccessDenied UX. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useIsAdmin.ts",
+          "operation": "create",
+          "description": "Create a hook that queries isCallerAdmin() and caches the result for gating navigation and routes."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register admin routes and wrap them with RequireAuth + RequireAdmin to enforce admin-only access in the UI."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AdminNav visibility (hide for non-admin) and ensure admin pages are reachable only via protected navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Support per-offer multimedia entries (audio/video/image) with preview rendering in admin and customer views and graceful URL errors.",
+      "acceptanceCriteria": [
+        "Admin can add/remove multiple media items per offer and choose the media type (audio/video/image)",
+        "Customer offer detail page displays media previews appropriate to type (image display, audio player, video embed/player)",
+        "Invalid or missing media URLs are handled gracefully in the UI (clear error state without crashing)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/offers/MediaPreview.tsx",
+          "operation": "create",
+          "description": "Create a reusable media preview component that renders image/audio/video based on Variant_audio_video_image and shows a clear fallback/error message when URLs are missing/invalid."
+        },
+        {
+          "path": "frontend/src/components/admin/MultimediaEditor.tsx",
+          "operation": "create",
+          "description": "Create an admin editor section to add multiple multimedia entries (title, URL, mediaType) via addMultimediaEntry(), and provide UI affordances for remove actions (handling backend errors gracefully if removal is not supported)."
+        },
+        {
+          "path": "frontend/src/pages/admin/OfferEditorPage.tsx",
+          "operation": "modify",
+          "description": "Wire MultimediaEditor into the offer editor and display saved multimedia items with MediaPreview."
+        },
+        {
+          "path": "frontend/src/pages/offers/OfferDetailPage.tsx",
+          "operation": "create",
+          "description": "Create customer offer detail page that displays multimedia previews via MediaPreview and never crashes on invalid media data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create customer pages to browse published offers, view details, compare/select packages, and begin booking with selected package carried forward.",
+      "acceptanceCriteria": [
+        "Customers can view a list of published offers and open an offer detail page",
+        "Offer detail includes package options and allows selecting one package",
+        "Selected package is carried into the booking flow summary"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePublishedOffers.ts",
+          "operation": "create",
+          "description": "Add query hooks for getAllPublishedOffers() and getOffer() to power customer browsing and detail views."
+        },
+        {
+          "path": "frontend/src/pages/offers/OffersListPage.tsx",
+          "operation": "create",
+          "description": "Create a customer-facing list page for published offers with responsive cards and navigation into offer details."
+        },
+        {
+          "path": "frontend/src/pages/offers/OfferDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add package comparison/selection UI (radio/select pattern) for the offer’s packages, and provide a ‘Continue to booking’ action that carries offerId + packageId into the booking flow summary."
+        },
+        {
+          "path": "frontend/src/pages/bookings/StartBookingPage.tsx",
+          "operation": "create",
+          "description": "Create a booking start/summary page that reads selected offer/package from route params/search, displays a summary, and transitions into payment initiation (without exposing any secrets)."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register and wire customer routes for offers list, offer detail, and booking start/summary; ensure SPA navigation between them."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add primary navigation entries for customer browsing (Offers) and authenticated areas (My bookings), ensuring links work without full page reloads."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement authenticated booking creation and booking history/status UI for customers.",
+      "acceptanceCriteria": [
+        "Authenticated customer can create a booking linked to an offer and a selected package",
+        "Customer can view a list of their bookings with details (offer, package, amount, status, created date)",
+        "Backend enforces that users can only read their own bookings"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useBookings.ts",
+          "operation": "create",
+          "description": "Create hooks for createBooking(), getCustomerBookings(), and getBooking() using React Query with proper loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/bookings/MyBookingsPage.tsx",
+          "operation": "create",
+          "description": "Create a booking history page (authenticated-only) that lists the user’s bookings, shows status, and links to booking detail where appropriate."
+        },
+        {
+          "path": "frontend/src/pages/bookings/BookingDetailPage.tsx",
+          "operation": "create",
+          "description": "Create a booking detail page that shows booking status and related offer/package info (by fetching offer details as needed)."
+        },
+        {
+          "path": "frontend/src/pages/bookings/StartBookingPage.tsx",
+          "operation": "modify",
+          "description": "Wire booking creation (createBooking) after the user confirms the selected offer/package, and display a clear next step to payment."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register authenticated-only routes for MyBookings and BookingDetail and wrap them with RequireAuth."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Integrate Stripe checkout initiation and payment result pages, ensuring no Stripe secret is exposed in the frontend.",
+      "acceptanceCriteria": [
+        "Customer can initiate a Stripe checkout/payment from the booking flow",
+        "After payment completion/cancel, the app shows a clear result page/state and updates the booking status accordingly",
+        "Stripe secret key is never exposed to the frontend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "operation": "create",
+          "description": "Implement a checkout mutation that calls createCheckoutSession(items, successUrl, cancelUrl), parses the returned JSON, validates the session url, and returns it. Use the selected 'stripe' component guidance for JSON parsing and redirect safety. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/payments/PayWithStripeButton.tsx",
+          "operation": "create",
+          "description": "Create a payment button that builds ShoppingItem[] from the selected package, calls useCreateCheckoutSession, and redirects using window.location.href (never router navigation). Use the selected 'stripe' component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/bookings/StartBookingPage.tsx",
+          "operation": "modify",
+          "description": "Wire PayWithStripeButton into the booking flow so the customer can pay after booking creation; ensure clear error UI if session url is missing."
+        },
+        {
+          "path": "frontend/src/pages/payments/PaymentSuccessPage.tsx",
+          "operation": "create",
+          "description": "Create a payment success page routed at /payment-success that reads the Stripe session id from the URL, calls getStripeSessionStatus(sessionId), and shows a clear success state; gracefully handle missing/invalid session id."
+        },
+        {
+          "path": "frontend/src/pages/payments/PaymentFailurePage.tsx",
+          "operation": "create",
+          "description": "Create a payment failure page routed at /payment-failure that shows a clear cancelled/failed state and routes users back to bookings/offers."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register routes /payment-success and /payment-failure as required by the Stripe flow; ensure they are accessible after redirect."
+        },
+        {
+          "path": "frontend/src/components/admin/StripePaymentSetup.tsx",
+          "operation": "create",
+          "description": "Create an admin-only Stripe setup UI that checks isStripeConfigured() and, if not configured, prompts the admin for StripeConfiguration (secretKey and allowedCountries) and calls setStripeConfiguration(). Use the selected 'stripe' component guidance and ensure the secret is never displayed back once saved. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire StripePaymentSetup into the admin area (menu/section) and optionally prompt admins to configure Stripe upon first admin visit when not configured. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Enforce authorization in the UI: admin allowlist gating for admin routes and clear handling of unauthorized errors.",
+      "acceptanceCriteria": [
+        "Only principals in the admin allowlist can access admin API methods",
+        "Frontend hides/disables admin navigation for non-admin users",
+        "Unauthorized attempts return a clear error from the backend and are handled in UI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RequireAdmin.tsx",
+          "operation": "modify",
+          "description": "Ensure unauthorized admin route access shows a clear AccessDenied UI and does not render admin functionality; integrate robust error handling for backend authorization failures. Use the selected 'authorization' component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/errors/ErrorBoundary.tsx",
+          "operation": "create",
+          "description": "Add a lightweight error boundary to prevent crashes and display English-only, user-friendly messages for authorization and network errors."
+        },
+        {
+          "path": "frontend/src/utils/formatBackendError.ts",
+          "operation": "create",
+          "description": "Implement a helper to normalize backend errors into readable English messages, including unauthorized/trap-like failures."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Hide or disable admin navigation for non-admin users using useIsAdmin(), and wrap the routed content with ErrorBoundary for graceful unauthorized error display."
+        },
+        {
+          "path": "frontend/src/hooks/useIsAdmin.ts",
+          "operation": "modify",
+          "description": "Add error-state semantics and caching behavior appropriate for gating UI (e.g., treat errors as non-admin for navigation visibility, while still showing details inside admin guard screens)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Apply a cohesive Absa Voyage brand theme (warm neutrals, clear hierarchy) consistently across pages and components.",
+      "acceptanceCriteria": [
+        "Theme is applied consistently to navigation, cards, forms, and buttons",
+        "Color palette avoids blue/purple as the primary branding colors",
+        "UI includes a clear header/nav, content layout grid, and readable typographic hierarchy"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind/CSS theme tokens and base styles (typography, spacing, surfaces) using a warm neutral palette (avoid blue/purple as primary), and ensure consistent styling for header, cards, forms, and buttons."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extension variables or defaults to match the Absa Voyage palette and typography hierarchy while staying compatible with existing shadcn/ui token conventions."
+        },
+        {
+          "path": "frontend/src/components/layout/AppHeader.tsx",
+          "operation": "create",
+          "description": "Create a consistent header/nav component with brand wordmark and primary navigation; render the logo from frontend/public/assets/generated/absa-voyage-logo.dim_512x512.png and keep all labels in English."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-bg.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated hero background asset (exact file: frontend/public/assets/generated/hero-bg.dim_1600x900.png) and use it in an existing required page section (e.g., OffersList header banner) without creating a new top-level route."
+        },
+        {
+          "path": "frontend/public/assets/generated/absa-icons-set.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated icon set asset (exact file: frontend/public/assets/generated/absa-icons-set.dim_512x512.png) and reference it in UI affordances (offers/packages/payment) as needed."
+        },
+        {
+          "path": "frontend/src/pages/offers/OffersListPage.tsx",
+          "operation": "modify",
+          "description": "Apply the brand layout (hero section using frontend/public/assets/generated/hero-bg.dim_1600x900.png, responsive grid, readable hierarchy) and incorporate the generated icon set where appropriate."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AppHeader and apply consistent page layout spacing (container, max width, padding) across all routes."
+        }
+      ]
+    }
+  ]
+}

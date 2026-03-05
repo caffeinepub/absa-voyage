@@ -1,0 +1,100 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T17:58:48.597Z",
+  "summary": "Diff adds a Motoko single-actor backend with offer/package/multimedia types, admin-gated offer management, user profiles, and Stripe configuration; plus a TanStack Router SPA frontend with II login UI, auth/admin route guards, admin offer editor, multimedia previews/editing, Stripe checkout initiation, and brand/theme CSS. Some requirements cannot be fully verified due to truncation/omitted files (notably full booking/payment status flows and PWA manifest/assets).",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Include a web app manifest and installable PWA support (manifest, icons)",
+      "reason": "The diff shows service worker registration being imported/used, but no manifest/icon files are visible in the provided diff excerpt; omitted files may contain them, so this cannot be confirmed from available evidence.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Booking/reservation system with booking creation, booking history, booking status, and backend enforcement that users can only read their own bookings",
+      "reason": "Frontend pages/routes for bookings are present, but the backend booking types/endpoints and authorization checks for reading only the caller’s bookings are not visible in the truncated backend file excerpt, so this cannot be verified from the provided evidence.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/bookings/StartBookingPage",
+        "frontend/src/pages/bookings/MyBookingsPage",
+        "frontend/src/pages/bookings/BookingDetailPage",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "After Stripe payment completion/cancel, show a clear result page/state and update booking status accordingly",
+      "reason": "Success/failure pages and checkout session creation exist on the frontend, but evidence of updating booking status based on Stripe outcome is not visible in the provided backend excerpt (likely in truncated/omitted portions).",
+      "evidence": [
+        "frontend/src/hooks/useCreateCheckoutSession.ts",
+        "frontend/src/components/payments/PayWithStripeButton.tsx",
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Maintain an admin allowlist (principal-based) and gate all admin endpoints; unauthorized attempts return a clear backend error and are handled in UI",
+      "reason": "The frontend has RequireAdmin and hides admin navigation; backend shows AccessControl/isAdmin checks. However, the actual allowlist management and principal-based admin list details are not visible in the truncated backend excerpt, so full compliance can’t be confirmed.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/RequireAdmin.tsx",
+        "frontend/src/components/layout/AppHeader.tsx",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Caffeine.ai promotional footer link and 'Built with ❤️' message in the app layout",
+      "reason": "Not requested in the BuildRequest requirements; also introduces emoji in user-facing UI text.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.58,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/manifest.webmanifest",
+    "frontend/public/sw.js",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/MultimediaEditor.tsx",
+    "frontend/src/components/admin/StripePaymentSetup.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/auth/RequireAdmin.tsx",
+    "frontend/src/components/auth/RequireAuth.tsx",
+    "frontend/src/components/errors/ErrorBoundary.tsx",
+    "frontend/src/components/layout/AppHeader.tsx",
+    "frontend/src/components/offers/MediaPreview.tsx",
+    "frontend/src/components/payments/PayWithStripeButton.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCreateCheckoutSession.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/admin/AdminDashboardPage.tsx",
+    "frontend/src/pages/admin/OfferEditorPage.tsx",
+    "frontend/src/pages/bookings/BookingDetailPage.tsx",
+    "frontend/src/pages/bookings/MyBookingsPage.tsx",
+    "frontend/src/pages/bookings/StartBookingPage.tsx",
+    "frontend/src/pages/offers/OfferDetailPage.tsx",
+    "frontend/src/pages/offers/OffersListPage.tsx",
+    "frontend/src/pages/payments/PaymentFailurePage.tsx",
+    "frontend/src/pages/payments/PaymentSuccessPage.tsx",
+    "frontend/src/pwa/registerServiceWorker.ts",
+    "frontend/src/utils/formatBackendError.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

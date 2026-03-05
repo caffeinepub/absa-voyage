@@ -1,0 +1,192 @@
+{
+  "kind": "build_request",
+  "title": "Absa Voyage PWA: offers, admin publishing, Internet Identity login, bookings with Stripe payments",
+  "projectName": "Absa Voyage",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive Progressive Web App (PWA) for Absa Voyage (Hajj and Umrah travel agency) with installable support (manifest, icons) and a mobile-first layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Crée une application web/mobile (progressive web app) pour mon agence de voyages spécialisée dans le pèlerinage (Hajj) et la Omra."
+        ]
+      },
+      "acceptanceCriteria": [
+        "App includes a web app manifest and is installable on supported mobile/desktop browsers",
+        "Core pages render correctly on mobile and desktop breakpoints",
+        "Navigation works without full-page reloads (SPA behavior)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement authentication using Internet Identity for customers and administrators, with a clear signed-in/signed-out UI state.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "1- internet identity"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity",
+        "Authenticated state persists across refreshes",
+        "Unauthenticated users cannot access authenticated-only pages (e.g., booking history, admin portal)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement an admin portal that allows admins to create, edit, publish/unpublish, and delete travel offers for Hajj/Umrah.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Objectif : Permettre à l’administrateur de publier des offres de voyages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create a new offer with required fields and save it",
+        "Admin can edit and delete an existing offer",
+        "Admin can toggle published status; unpublished offers do not appear to customers",
+        "Non-admin authenticated users cannot access admin functions"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "For each travel offer, support attaching multimedia entries of types audio, video, and image, with fields for title and URL, and show previews in both admin and customer views.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "2- audio , video , image"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can add/remove multiple media items per offer and choose the media type (audio/video/image)",
+        "Customer offer detail page displays media previews appropriate to type (image display, audio player, video embed/player)",
+        "Invalid or missing media URLs are handled gracefully in the UI (clear error state without crashing)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create customer-facing pages to browse published offers, view offer details, compare/select available packages for an offer, and start a booking flow.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...aux clients de consulter ces offres... réserver un billet et de choisir un package adapté à leurs besoins"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customers can view a list of published offers and open an offer detail page",
+        "Offer detail includes package options and allows selecting one package",
+        "Selected package is carried into the booking flow summary"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a booking/reservation system where authenticated customers can create a booking for a chosen offer/package, view their booking history, and see booking status.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...réserver un billet... choisir un package..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Authenticated customer can create a booking linked to an offer and a selected package",
+        "Customer can view a list of their bookings with details (offer, package, amount, status, created date)",
+        "Backend enforces that users can only read their own bookings"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate Stripe online payment for bookings so customers can pay during the booking flow and the booking status reflects payment outcome.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "2- utulise stripe"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can initiate a Stripe checkout/payment from the booking flow",
+        "After payment completion/cancel, the app shows a clear result page/state and updates the booking status accordingly",
+        "Stripe secret key is never exposed to the frontend"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Define and enforce authorization rules: maintain an admin allowlist (based on Internet Identity principal) that gates all admin endpoints and admin UI routes.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Permettre à l’administrateur de publier des offres de voyages"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only principals in the admin allowlist can access admin API methods",
+        "Frontend hides/disables admin navigation for non-admin users",
+        "Unauthorized attempts return a clear error from the backend and are handled in UI"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a coherent visual theme and brand styling for Absa Voyage appropriate for a pilgrimage travel service (typography, color palette, spacing, components) and apply it consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Nom de l’agence : Absa voyage"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is applied consistently to navigation, cards, forms, and buttons",
+        "Color palette avoids blue/purple as the primary branding colors",
+        "UI includes a clear header/nav, content layout grid, and readable typographic hierarchy"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for a single-actor backend (all backend logic in backend/main.mo).",
+    "Do not modify files under frontend/src/components/ui (compose them instead).",
+    "Do not modify immutable paths listed by the system (e.g., frontend/src/main.tsx and authentication hooks); integrate by composing/adding new code around them.",
+    "All user-facing text must be in English.",
+    "Use Internet Identity for authentication (no email/password auth)."
+  ],
+  "nonGoals": [
+    "Real-time chat or WebSocket features",
+    "Third-party auth providers other than Internet Identity",
+    "External databases or non-Internet-Computer backend services",
+    "GPS/maps/geolocation features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal wordmark logo with Islamic-inspired geometric motif, warm neutral palette (absa-voyage-logo.dim_512x512.png)",
+      "Soft abstract hero background with subtle geometric pattern suitable for travel/pilgrimage brand (hero-bg.dim_1600x900.png)",
+      "Set of 3 simple line icons: offer, package, payment in consistent style (absa-icons-set.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}
